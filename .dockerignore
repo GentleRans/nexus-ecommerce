@@ -1,0 +1,7 @@
+.git
+.gitignore
+.m2repo
+.home
+target
+tools
+*.log

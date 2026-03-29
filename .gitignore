@@ -1,0 +1,8 @@
+.git
+.home
+.m2repo
+target
+tools
+*.log
+.DS_Store
+Thumbs.db

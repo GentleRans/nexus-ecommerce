@@ -1,0 +1,33 @@
+databases:
+  - name: nexus-ecommerce-db
+    databaseName: nexus_ecommerce
+    user: nexus_ecommerce
+
+services:
+  - type: web
+    name: nexus-ecommerce
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: nexus-ecommerce-db
+          property: connectionString
+      - key: DB_USERNAME
+        fromDatabase:
+          name: nexus-ecommerce-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: nexus-ecommerce-db
+          property: password
+      - key: DB_DRIVER
+        value: org.postgresql.Driver
+      - key: SHOW_SQL
+        value: "false"
+      - key: H2_CONSOLE_ENABLED
+        value: "false"
+      - key: JAVA_TOOL_OPTIONS
+        value: -Xms256m -Xmx512m
